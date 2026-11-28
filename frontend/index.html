@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Expense Tracker</h1>
+        <p>Manage and track your daily expenses</p>
+    </header>
+
+    <main>
+
+        <!-- Monthly Summary -->
+        <section class="card">
+            <h2>Monthly Summary</h2>
+
+            <label for="summary-month">Select Month:</label>
+            <input type="month" id="summary-month">
+
+            <h3>Total Spending</h3>
+            <p class="total">₹<span id="monthly-total">0.00</span></p>
+
+            <h3>Category-wise Breakdown</h3>
+            <div id="category-breakdown">
+                <p>Loading category breakdown...</p>
+            </div>
+        </section>
+
+
+        <!-- Add Expense Form -->
+        <section class="card">
+            <h2>Add New Expense</h2>
+
+            <form id="expense-form">
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Expense description"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="spent-on"
+                    required
+                >
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                </select>
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+
+            <p id="form-message"></p>
+        </section>
+
+
+        <!-- Expense Filters -->
+        <section class="card">
+            <h2>Filter Expenses</h2>
+
+            <div class="filters">
+
+                <div>
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="from-date">From Date</label>
+                    <input type="date" id="from-date">
+                </div>
+
+                <div>
+                    <label for="to-date">To Date</label>
+                    <input type="date" id="to-date">
+                </div>
+
+                <button type="button" id="filter-button">
+                    Apply Filters
+                </button>
+
+                <button type="button" id="reset-button">
+                    Reset
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- Expense List -->
+        <section class="card">
+            <h2>All Expenses</h2>
+
+            <p id="expense-count"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expense-list">
+                        <tr>
+                            <td colspan="5">Loading expenses...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Expense Tracker API | FastAPI + SQLAlchemy + GraphQL</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
