@@ -46,6 +46,11 @@ class ExpenseType:
     spent_on: date
     category_id: int
     category: CategoryType
+    #hidden_charge: strawberry.Private[int]
+
+    @strawberry.field
+    def category_name(self) -> str:
+        return self.category.name
 
 
 @strawberry.type
@@ -166,20 +171,15 @@ class Mutation:
         )
 
     @strawberry.mutation
-    def delete_expense(
-        self,
-        info: strawberry.Info,
-        expense_id: int
-    ) -> bool:
-
+    def delete_expense(self, info: strawberry.Info, id: int) -> bool:
         db: Session = info.context["db"]
 
         expense = db.query(Expense).filter(
-            Expense.id == expense_id
+            Expense.id == id
         ).first()
 
         if expense is None:
-            return False
+            raise ValueError("Expense not found")
 
         db.delete(expense)
         db.commit()

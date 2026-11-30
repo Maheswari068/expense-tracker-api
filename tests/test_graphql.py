@@ -1,3 +1,6 @@
+from urllib import response
+
+
 def test_graphql_expenses(client):
     response = client.post(
         "/graphql",
@@ -68,7 +71,7 @@ def test_graphql_delete_expense(client):
         json={
             "query": f"""
                 mutation {{
-                    deleteExpense(expenseId: {expense["id"]})
+                    deleteExpense(id: {expense["id"]})
                 }}
             """
         }
@@ -83,15 +86,15 @@ def test_graphql_delete_nonexistent_expense(client):
         json={
             "query": """
                 mutation {
-                    deleteExpense(expenseId: 999)
+                    deleteExpense(id: 999)
                 }
             """
         }
     )
 
     assert response.status_code == 200
-    assert response.json()["data"]["deleteExpense"] is False
-
+    assert response.json()["data"] is None
+    assert response.json()["errors"][0]["message"] == "Expense not found"
 def test_graphql_categories(client):
     client.post(
         "/categories/",
