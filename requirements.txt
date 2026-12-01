@@ -4,3 +4,4 @@ sqlalchemy
 strawberry-graphql[fastapi]
 pytest
 httpx
+psycopg[binary]

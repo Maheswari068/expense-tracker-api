@@ -1,14 +1,27 @@
 
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-# Database location
-DATABASE_URL = "sqlite:///./expense_tracker.db"
+# Read database URL from environment variable
+# If not provided, use SQLite for local development
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./expense_tracker.db"
+)
+
+# SQLite needs a special connection argument
+connect_args = (
+    {"check_same_thread": False}
+    if DATABASE_URL.startswith("sqlite")
+    else {}
+)
 
 # Create database engine
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    connect_args=connect_args
 )
 
 # Create database sessions
